@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>XSS Attack Simulation Lab</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            padding: 8px;
+            width: 60%;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        .vulnerable {
+            border-left: 6px solid red;
+        }
+
+        .secure {
+            border-left: 6px solid green;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🔐 XSS Attack Simulation Lab</h1>
+
+<div class="container">
+
+    <!-- Vulnerable Section -->
+    <div class="box vulnerable">
+        <h2>🔴 Vulnerable Comment Section</h2>
+        <p>Try entering: 
+        <b>&lt;script&gt;alert('XSS Attack!')&lt;/script&gt;</b></p>
+
+        <input type="text" id="vulnInput" placeholder="Enter comment">
+        <button onclick="addVulnerable()">Submit</button>
+
+        <div id="vulnComments"></div>
+    </div>
+
+
+    <!-- Secure Section -->
+    <div class="box secure">
+        <h2>🟢 Secure Comment Section</h2>
+
+        <input type="text" id="secureInput" placeholder="Enter comment">
+        <button onclick="addSecure()">Submit</button>
+
+        <div id="secureComments"></div>
+    </div>
+
+</div>
+
+<script>
+
+// ❌ Vulnerable Function (XSS possible)
+function addVulnerable() {
+    let input = document.getElementById("vulnInput").value;
+
+    // Dangerous: directly inserting user input
+    document.getElementById("vulnComments").innerHTML += 
+        "<p>" + input + "</p>";
+}
+
+
+// ✅ Secure Function (XSS prevented)
+function addSecure() {
+    let input = document.getElementById("secureInput").value;
+
+    let p = document.createElement("p");
+
+    // Safe: textContent prevents script execution
+    p.textContent = input;
+
+    document.getElementById("secureComments").appendChild(p);
+}
+
+</script>
+
+</body>
+</html>
